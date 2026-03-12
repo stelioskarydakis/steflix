@@ -37,7 +37,7 @@
   color: var(--color-text-muted);
   text-decoration: none;
   font-size: var(--font-size-sm);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   padding: 0.35rem 0;
   transition: color 0.2s ease;
 }
@@ -57,7 +57,7 @@
   color: var(--color-red, #e53935) !important;
   text-decoration: none;
   font-size: var(--font-size-sm);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   padding: 0.35rem 0;
   transition: opacity 0.2s ease;
 }
