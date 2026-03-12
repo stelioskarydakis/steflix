@@ -1,0 +1,57 @@
+import { Button } from "@/components/ui/button";
+import LogoLink from "@/components/common/LogoLink/LogoLink";
+import AvatarMenuPopover from "@/components/common/Navbar/AvatarMenuPopover/AvatarMenuPopover";
+import MobileMenuPopover from "@/components/common/Navbar/MobileMenuPopover/MobileMenuPopover";
+import { NAV_LINKS } from "@/constants/nav-links";
+import { Search } from "lucide-react";
+import Link from "next/link";
+import styles from "./Navbar.module.css";
+
+const Navbar = () => {
+  return (
+    <header className={styles.header} role="banner">
+      <div className={styles.container}>
+        <div className={styles.left}>
+          <LogoLink />
+          <nav className={styles.nav} aria-label="Main navigation">
+            <ul className={styles.navList}>
+              {NAV_LINKS.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={href} className={styles.navLink}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        <div className={styles.right}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className={styles.searchButton}
+            aria-label="Search"
+          >
+            <Search className={styles.searchIcon} />
+          </Button>
+          <Link href="/login" className={styles.textLink}>
+            Login
+          </Link>
+          <Link href="/signup" className={styles.textLink}>
+            Sign Up
+          </Link>
+          <AvatarMenuPopover
+            avatarClassName={styles.avatar}
+            avatarFallbackClassName={styles.avatarFallback}
+          />
+          <div className={styles.mobileHamburger}>
+            <MobileMenuPopover />
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export default Navbar;
