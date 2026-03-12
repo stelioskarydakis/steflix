@@ -6,7 +6,8 @@ export const mockAllMovies = [
     genre: ["Sci-Fi", "Adventure"],
     rating: 8.0,
     thumbnail: "https://picsum.photos/seed/dune/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerFun.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 155,
     description:
       "Paul Atreides, a brilliant young man born into a great destiny.",
@@ -20,7 +21,8 @@ export const mockAllMovies = [
     genre: ["Comedy", "Drama"],
     rating: 8.1,
     thumbnail: "https://picsum.photos/seed/grandbudapest/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerBlazes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 99,
     description: "A writer encounters the owner of an aging high-class hotel.",
     cast: ["Ralph Fiennes", "Tony Revolori", "Saoirse Ronan"],
@@ -33,9 +35,11 @@ export const mockAllMovies = [
     genre: ["Action", "Sci-Fi", "Adventure"],
     rating: 8.1,
     thumbnail: "https://picsum.photos/seed/madmax/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerBlazes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 120,
-    description: "In a post-apocalyptic wasteland, Max joins Furiosa in a war rig run.",
+    description:
+      "In a post-apocalyptic wasteland, Max joins Furiosa in a war rig run.",
     cast: ["Tom Hardy", "Charlize Theron", "Nicholas Hoult"],
     watchProgress: 0,
   },
@@ -46,9 +50,11 @@ export const mockAllMovies = [
     genre: ["Drama", "Thriller", "Comedy"],
     rating: 8.5,
     thumbnail: "https://picsum.photos/seed/parasite/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerEscapes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 132,
-    description: "A poor family schemes to become employed by a wealthy household.",
+    description:
+      "A poor family schemes to become employed by a wealthy household.",
     cast: ["Song Kang-ho", "Lee Sun-kyun", "Cho Yeo-jeong"],
     watchProgress: 0,
   },
@@ -59,9 +65,11 @@ export const mockAllMovies = [
     genre: ["Sci-Fi", "Action", "Thriller"],
     rating: 8.8,
     thumbnail: "https://picsum.photos/seed/inception/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerFun.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 148,
-    description: "A thief who steals from dreams is offered a chance at redemption.",
+    description:
+      "A thief who steals from dreams is offered a chance at redemption.",
     cast: ["Leonardo DiCaprio", "Joseph Gordon-Levitt", "Elliot Page"],
     watchProgress: 0,
   },
@@ -72,9 +80,11 @@ export const mockAllMovies = [
     genre: ["Comedy"],
     rating: 7.6,
     thumbnail: "https://picsum.photos/seed/superbad/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerJoyrides.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 113,
-    description: "Two co-dependent high school friends try to score alcohol for a party.",
+    description:
+      "Two co-dependent high school friends try to score alcohol for a party.",
     cast: ["Jonah Hill", "Michael Cera", "Christopher Mintz-Plasse"],
     watchProgress: 0,
   },
@@ -85,7 +95,8 @@ export const mockAllMovies = [
     genre: ["Action", "Thriller"],
     rating: 7.4,
     thumbnail: "https://picsum.photos/seed/johnwick/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerEscapes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 101,
     description: "An ex-hitman comes out of retirement to avenge his dog.",
     cast: ["Keanu Reeves", "Michael Nyqvist", "Alfie Allen"],
@@ -98,9 +109,11 @@ export const mockAllMovies = [
     genre: ["Horror", "Thriller", "Mystery"],
     rating: 7.7,
     thumbnail: "https://picsum.photos/seed/getout/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerJoyrides.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 104,
-    description: "A young African-American visits his white girlfriend's family estate.",
+    description:
+      "A young African-American visits his white girlfriend's family estate.",
     cast: ["Daniel Kaluuya", "Allison Williams", "Catherine Keener"],
     watchProgress: 0,
   },
@@ -111,9 +124,11 @@ export const mockAllMovies = [
     genre: ["Romance", "Comedy", "Drama", "Music"],
     rating: 8.0,
     thumbnail: "https://picsum.photos/seed/lalaland/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerFun.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 128,
-    description: "A jazz pianist and an aspiring actress fall in love in Los Angeles.",
+    description:
+      "A jazz pianist and an aspiring actress fall in love in Los Angeles.",
     cast: ["Ryan Gosling", "Emma Stone", "John Legend"],
     watchProgress: 0,
   },
@@ -124,9 +139,11 @@ export const mockAllMovies = [
     genre: ["Action", "Crime", "Drama", "Thriller"],
     rating: 9.0,
     thumbnail: "https://picsum.photos/seed/darkknight/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerBlazes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 152,
-    description: "Batman must accept one of the greatest tests to fight injustice.",
+    description:
+      "Batman must accept one of the greatest tests to fight injustice.",
     cast: ["Christian Bale", "Heath Ledger", "Aaron Eckhart"],
     watchProgress: 0,
   },
@@ -137,9 +154,11 @@ export const mockAllMovies = [
     genre: ["Comedy", "Romance"],
     rating: 6.8,
     thumbnail: "https://picsum.photos/seed/bridesmaids/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerBlazes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 125,
-    description: "Competition between the maid of honor and a bridesmaid escalates.",
+    description:
+      "Competition between the maid of honor and a bridesmaid escalates.",
     cast: ["Kristen Wiig", "Maya Rudolph", "Rose Byrne"],
     watchProgress: 0,
   },
@@ -150,9 +169,11 @@ export const mockAllMovies = [
     genre: ["Action", "Adventure", "Thriller"],
     rating: 7.7,
     thumbnail: "https://picsum.photos/seed/mifallback/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerEscapes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 147,
-    description: "Ethan Hunt and his team race against time after a mission goes wrong.",
+    description:
+      "Ethan Hunt and his team race against time after a mission goes wrong.",
     cast: ["Tom Cruise", "Henry Cavill", "Ving Rhames"],
     watchProgress: 0,
   },
@@ -163,9 +184,11 @@ export const mockAllMovies = [
     genre: ["Horror", "Drama", "Mystery"],
     rating: 7.3,
     thumbnail: "https://picsum.photos/seed/hereditary/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerFun.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 127,
-    description: "A family unravels after the death of their secretive grandmother.",
+    description:
+      "A family unravels after the death of their secretive grandmother.",
     cast: ["Toni Collette", "Alex Wolff", "Milady Shapiro"],
     watchProgress: 0,
   },
@@ -176,9 +199,11 @@ export const mockAllMovies = [
     genre: ["Romance", "Drama"],
     rating: 8.1,
     thumbnail: "https://picsum.photos/seed/beforesunrise/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerJoyrides.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 101,
-    description: "A young man and woman meet on a train and spend one evening in Vienna.",
+    description:
+      "A young man and woman meet on a train and spend one evening in Vienna.",
     cast: ["Ethan Hawke", "Julie Delpy"],
     watchProgress: 0,
   },
@@ -189,7 +214,8 @@ export const mockAllMovies = [
     genre: ["Sci-Fi", "Action"],
     rating: 8.7,
     thumbnail: "https://picsum.photos/seed/matrix/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerEscapes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 136,
     description: "A computer hacker learns about the true nature of reality.",
     cast: ["Keanu Reeves", "Laurence Fishburne", "Carrie-Anne Moss"],
@@ -202,9 +228,11 @@ export const mockAllMovies = [
     genre: ["Comedy", "Horror"],
     rating: 7.9,
     thumbnail: "https://picsum.photos/seed/shaunofthedead/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerJoyrides.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 99,
-    description: "A man decides to turn his moribund life around during a zombie outbreak.",
+    description:
+      "A man decides to turn his moribund life around during a zombie outbreak.",
     cast: ["Simon Pegg", "Nick Frost", "Kate Ashfield"],
     watchProgress: 0,
   },
@@ -215,9 +243,11 @@ export const mockAllMovies = [
     genre: ["Crime", "Drama", "Thriller"],
     rating: 8.2,
     thumbnail: "https://picsum.photos/seed/nocountry/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerFun.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 122,
-    description: "Violence and mayhem ensue after a hunter finds a stash of drug money.",
+    description:
+      "Violence and mayhem ensue after a hunter finds a stash of drug money.",
     cast: ["Javier Bardem", "Josh Brolin", "Tommy Lee Jones"],
     watchProgress: 0,
   },
@@ -228,9 +258,11 @@ export const mockAllMovies = [
     genre: ["Romance", "Sci-Fi", "Drama"],
     rating: 8.3,
     thumbnail: "https://picsum.photos/seed/eternalsunshine/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerBlazes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 108,
-    description: "A couple undergo a procedure to erase each other from their memories.",
+    description:
+      "A couple undergo a procedure to erase each other from their memories.",
     cast: ["Jim Carrey", "Kate Winslet", "Tom Wilkinson"],
     watchProgress: 0,
   },
@@ -241,9 +273,11 @@ export const mockAllMovies = [
     genre: ["Action", "Thriller"],
     rating: 8.2,
     thumbnail: "https://picsum.photos/seed/diehard/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerBlazes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 132,
-    description: "A cop battles terrorists who have taken over a Los Angeles skyscraper.",
+    description:
+      "A cop battles terrorists who have taken over a Los Angeles skyscraper.",
     cast: ["Bruce Willis", "Alan Rickman", "Bonnie Bedelia"],
     watchProgress: 0,
   },
@@ -254,7 +288,8 @@ export const mockAllMovies = [
     genre: ["Drama", "Comedy", "Biography"],
     rating: 7.8,
     thumbnail: "https://picsum.photos/seed/bigshort/500/750",
-    video_url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+    video_url:
+      "https://ik.imagekit.io/ftlr0yu5q/ForBiggerEscapes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
     duration: 130,
     description: "Investors bet against the housing market in the mid-2000s.",
     cast: ["Christian Bale", "Steve Carell", "Ryan Gosling"],
