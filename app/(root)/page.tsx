@@ -1,7 +1,7 @@
-import HomePage from "@/components/pages/home/HomePage";
+import HomePageLoader from "@/components/pages/home/HomePageLoader";
 
 const HomeRoute = () => {
-  return <HomePage />;
+  return <HomePageLoader />;
 };
 
 export default HomeRoute;

@@ -2,8 +2,8 @@
 
 import PreviewMovie from "@/components/common/PreviewMovie/PreviewMovie";
 import VideoPlayer from "@/components/common/VideoPlayer/VideoPlayer";
-import { mockAllMovies } from "@/data/mock-content";
 import { cn } from "@/lib/utils";
+import type { Movie } from "@/types/movie";
 import { Info, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,9 +11,11 @@ import { useState } from "react";
 import styles from "./Featured.module.css";
 import { useFeaturedVideo } from "./useFeaturedVideo";
 
-const featuredMovie = mockAllMovies[0];
+type FeaturedProps = {
+  movie: Movie;
+};
 
-const Featured = () => {
+const Featured = ({ movie }: FeaturedProps) => {
   const [previewOpen, setPreviewOpen] = useState(false);
   const {
     sectionRef,
@@ -29,11 +31,11 @@ const Featured = () => {
       <section
         ref={sectionRef}
         className={styles.section}
-        aria-label={`Featured: ${featuredMovie.title}`}
+        aria-label={`Featured: ${movie.title}`}
       >
         <Image
-          src={featuredMovie.thumbnail}
-          alt={featuredMovie.title}
+          src={movie.thumbnail}
+          alt={movie.title}
           fill
           className={cn(
             styles.backgroundImage,
@@ -52,8 +54,8 @@ const Featured = () => {
         >
           <VideoPlayer
             options={{
-              src: featuredMovie.video_url,
-              type: featuredMovie.video_url.includes(".m3u8")
+              src: movie.video_url,
+              type: movie.video_url.includes(".m3u8")
                 ? "application/x-mpegURL"
                 : "video/mp4",
               autoplay: true,
@@ -70,11 +72,11 @@ const Featured = () => {
         <div className={styles.overlay} aria-hidden />
         <div className={styles.content}>
           <h1 className={styles.pageTitle}>Steflix</h1>
-          <h2 className={styles.title}>{featuredMovie.title}</h2>
-          <p className={styles.description}>{featuredMovie.description}</p>
+          <h2 className={styles.title}>{movie.title}</h2>
+          <p className={styles.description}>{movie.description}</p>
           <div className={styles.actions}>
             <Link
-              href={`/player?id=${featuredMovie.id}`}
+              href={`/player?id=${movie.id}`}
               className={styles.playButton}
               aria-label="Play"
               onClick={pauseVideo}
@@ -101,7 +103,7 @@ const Featured = () => {
       <PreviewMovie
         open={previewOpen}
         onOpenChange={setPreviewOpen}
-        movie={{ ...featuredMovie, tags: featuredMovie.genre }}
+        movie={{ ...movie, tags: movie.genre }}
       />
     </>
   );
