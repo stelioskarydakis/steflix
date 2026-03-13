@@ -2,6 +2,8 @@ export const categoriesNameMapper = (category: string) => {
   switch (category) {
     case "trending":
       return "Trending";
+    case "sci-fi":
+      return "Science Fiction";
     case "continue-watching":
       return "Continue Watching";
     case "my-list":

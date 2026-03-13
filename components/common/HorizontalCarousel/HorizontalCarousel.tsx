@@ -2,12 +2,13 @@
 
 import { mockAllMovies } from "@/data/mock-content";
 import { categoriesNameMapper } from "@/helpers/categories-name-mapper";
+import type { PreviewMovieData } from "../PreviewMovie/PreviewMovie";
+import type { Movie } from "@/types/movie";
 import { EmblaOptionsType } from "embla-carousel";
 import useEmblaCarousel from "embla-carousel-react";
 import { useId, useMemo, useState } from "react";
 import SectionTitle from "../SectionTitle/SectionTitle";
 import PreviewMovie from "../PreviewMovie/PreviewMovie";
-import type { PreviewMovieData } from "../PreviewMovie/PreviewMovie";
 import {
   NextButton,
   PrevButton,
@@ -15,8 +16,6 @@ import {
 } from "./ArrowButtons/ArrowButtons";
 import CarouselItem from "./CarouselItem/CarouselItem";
 import styles from "./HorizontalCarousel.module.css";
-
-type Movie = (typeof mockAllMovies)[number];
 
 type HorizontalCarouselProps = {
   options?: EmblaOptionsType;
@@ -44,7 +43,16 @@ const HorizontalCarousel = ({
   const [previewMovie, setPreviewMovie] = useState<PreviewMovieData | null>(null);
 
   const handleItemClick = (movie: Movie) => {
-    setPreviewMovie(movie);
+    setPreviewMovie({
+      id: movie.id,
+      title: movie.title,
+      year: movie.year,
+      rating: movie.rating,
+      thumbnail: movie.thumbnail,
+      video_url: movie.video_url,
+      description: movie.description,
+      tags: movie.genre,
+    });
     setPreviewOpen(true);
   };
 

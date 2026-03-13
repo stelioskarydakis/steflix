@@ -35,7 +35,7 @@ export function useFeaturedVideo(previewOpen: boolean) {
         if (!entry || !player || player.isDisposed?.()) return;
         const ratio = entry.intersectionRatio;
         if (ratio >= 0.5) {
-          if (!previewOpen) player?.play?.().catch(() => {});
+          if (!previewOpen) player?.play?.()?.catch(() => {});
         } else {
           player?.pause?.();
         }
