@@ -6,6 +6,8 @@ export const categoriesNameMapper = (category: string) => {
       return "Continue Watching";
     case "my-list":
       return "My List";
+    case "saved":
+      return "Saved";
     default:
       return category;
   }

@@ -4,7 +4,7 @@ import { mockAllMovies } from "@/data/mock-content";
 import { categoriesNameMapper } from "@/helpers/categories-name-mapper";
 import { EmblaOptionsType } from "embla-carousel";
 import useEmblaCarousel from "embla-carousel-react";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import SectionTitle from "../SectionTitle/SectionTitle";
 import PreviewMovie from "../PreviewMovie/PreviewMovie";
 import type { PreviewMovieData } from "../PreviewMovie/PreviewMovie";
@@ -16,14 +16,23 @@ import {
 import CarouselItem from "./CarouselItem/CarouselItem";
 import styles from "./HorizontalCarousel.module.css";
 
+type Movie = (typeof mockAllMovies)[number];
+
 type HorizontalCarouselProps = {
   options?: EmblaOptionsType;
   type: string;
+  slides?: Movie[];
 };
 
-const HorizontalCarousel = ({ options, type }: HorizontalCarouselProps) => {
-  const slides = useMemo(() => mockAllMovies.slice(0, 10), []);
+const HorizontalCarousel = ({
+  options,
+  type,
+  slides: slidesProp,
+}: HorizontalCarouselProps) => {
+  const defaultSlides = useMemo(() => mockAllMovies.slice(0, 10), []);
+  const slides = slidesProp ?? defaultSlides;
   const sectionTitle = categoriesNameMapper(type);
+  const viewportId = useId();
 
   const [emblaRef, emblaApi] = useEmblaCarousel({
     dragFree: true,
@@ -34,7 +43,7 @@ const HorizontalCarousel = ({ options, type }: HorizontalCarouselProps) => {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewMovie, setPreviewMovie] = useState<PreviewMovieData | null>(null);
 
-  const handleItemClick = (movie: PreviewMovieData) => {
+  const handleItemClick = (movie: Movie) => {
     setPreviewMovie(movie);
     setPreviewOpen(true);
   };
@@ -61,13 +70,13 @@ const HorizontalCarousel = ({ options, type }: HorizontalCarouselProps) => {
               onClick={onPrevButtonClick}
               disabled={prevBtnDisabled}
               aria-label="Previous slide"
-              aria-controls="horizontal-carousel-viewport"
+              aria-controls={viewportId}
             />
             <NextButton
               onClick={onNextButtonClick}
               disabled={nextBtnDisabled}
               aria-label="Next slide"
-              aria-controls="horizontal-carousel-viewport"
+              aria-controls={viewportId}
             />
           </div>
         </div>
@@ -75,7 +84,7 @@ const HorizontalCarousel = ({ options, type }: HorizontalCarouselProps) => {
       <div
         className={styles.embla__viewport}
         ref={emblaRef}
-        id="horizontal-carousel-viewport"
+        id={viewportId}
       >
         <div className={styles.embla__container}>
           {slides.map((movie, index) => (
