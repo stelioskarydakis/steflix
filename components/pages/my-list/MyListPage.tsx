@@ -7,6 +7,7 @@ import PageSubtitle from "@/components/common/PageSubtitle/PageSubtitle";
 import HorizontalCarousel from "@/components/common/HorizontalCarousel/HorizontalCarousel";
 import { useAuth } from "@/context/AuthContext";
 import { mockAllMovies } from "@/data/mock-content";
+import { Loader2 } from "lucide-react";
 import { useMemo } from "react";
 import styles from "./MyListPage.module.css";
 
@@ -35,8 +36,9 @@ const MyListPage = () => {
   if (isLoading || !isAuthenticated) {
     return (
       <main className={styles.page} aria-label="My list page">
-        <div style={{ padding: "2rem", textAlign: "center" }}>
-          Loading…
+        <div className={styles.loaderWrap}>
+          <Loader2 className={styles.loader} aria-hidden />
+          <span className="sr-only">Loading</span>
         </div>
       </main>
     );

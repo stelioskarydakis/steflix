@@ -114,11 +114,74 @@
 }
 
 .playOverlay svg {
-  width: 3rem;
-  height: 3rem;
+  width: 44px;
+  height: 44px;
+}
+
+.trailerVideoWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.trailerVideoWrap :global(.vjs-big-play-button) {
+  display: none !important;
+}
+
+.trailerPlayPauseOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+  opacity: 0;
+  transition: opacity 0.2s ease, background 0.2s ease;
+  pointer-events: none;
+}
+
+.trailerVideoWrap:hover .trailerPlayPauseOverlay,
+.trailerVideoWrapPaused .trailerPlayPauseOverlay {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.trailerPlayPauseButton {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.trailerVideoWrap:hover .trailerPlayPauseButton,
+.trailerVideoWrapPaused .trailerPlayPauseButton {
+  opacity: 1;
+}
+
+.trailerPlayPauseIcon {
+  width: 44px;
+  height: 44px;
+  color: rgba(255, 255, 255, 0.95);
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+}
+
+.trailerPlayPauseButton:hover .trailerPlayPauseIcon {
+  color: #fff;
 }
 
 .trailerVideo {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 }

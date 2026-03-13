@@ -64,6 +64,18 @@ const VideoPlayer = ({
               type: sourceType,
             },
           ],
+          controlBar: {
+            children: [
+              "playToggle",
+              "volumePanel",
+              "currentTimeDisplay",
+              "timeDivider",
+              "durationDisplay",
+              "progressControl",
+              "remainingTimeDisplay",
+              "fullscreenToggle",
+            ],
+          },
         },
         () => {
           onReady?.(player);

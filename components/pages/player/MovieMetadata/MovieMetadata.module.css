@@ -1,0 +1,43 @@
+.wrapper {
+  width: 100%;
+  max-width: 800px;
+  padding: 0;
+  margin: 0 auto;
+}
+
+.yearRating {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.yearRating span {
+  font-weight: var(--font-weight-medium);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.pill {
+  font-size: var(--font-size-xs);
+}
+
+.cast {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.castLabel {
+  font-weight: var(--font-weight-medium);
+}
+
+.castList {
+  font-weight: var(--font-weight-normal);
+}
