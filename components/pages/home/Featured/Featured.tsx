@@ -2,10 +2,9 @@
 
 import PreviewMovie from "@/components/common/PreviewMovie/PreviewMovie";
 import VideoPlayer from "@/components/common/VideoPlayer/VideoPlayer";
-import { useAuth } from "@/context/AuthContext";
 import { mockAllMovies } from "@/data/mock-content";
 import { cn } from "@/lib/utils";
-import { Heart, Info, Play } from "lucide-react";
+import { Info, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -16,7 +15,6 @@ const featuredMovie = mockAllMovies[0];
 
 const Featured = () => {
   const [previewOpen, setPreviewOpen] = useState(false);
-  const { isAuthenticated } = useAuth();
   const {
     sectionRef,
     videoReady,
@@ -39,7 +37,7 @@ const Featured = () => {
           fill
           className={cn(
             styles.backgroundImage,
-            videoReady && !showPoster && styles.hidden
+            videoReady && !showPoster && styles.hidden,
           )}
           sizes="100vw"
           priority
@@ -48,7 +46,7 @@ const Featured = () => {
           className={cn(
             styles.backgroundVideo,
             videoReady && styles.visible,
-            showPoster && styles.videoHidden
+            showPoster && styles.videoHidden,
           )}
           aria-hidden
         >
@@ -96,11 +94,6 @@ const Featured = () => {
               <Info aria-hidden />
               More Info
             </button>
-            {isAuthenticated && (
-              <span className={styles.heart} aria-hidden>
-                <Heart />
-              </span>
-            )}
           </div>
         </div>
       </section>

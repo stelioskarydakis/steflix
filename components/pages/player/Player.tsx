@@ -1,35 +1,78 @@
 "use client";
 
+import PageSubtitle from "@/components/common/PageSubtitle/PageSubtitle";
+import PageTitle from "@/components/common/PageTitle/PageTitle";
+import MovieMetadata from "@/components/pages/player/MovieMetadata/MovieMetadata";
+import MoviePlayer from "./MoviePlayer/MoviePlayer";
 import { useAuth } from "@/context/AuthContext";
+import { mockAllMovies } from "@/data/mock-content";
+import { Loader2 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
+import styles from "./Player.module.css";
 
 const Player = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { isAuthenticated, isLoading } = useAuth();
-  const id = searchParams.get("id");
+  const idParam = searchParams.get("id");
+  const id = idParam ? parseInt(idParam, 10) : null;
+  const movie = id != null ? mockAllMovies.find((m) => m.id === id) : null;
 
   useEffect(() => {
     if (isLoading) return;
     if (!isAuthenticated) {
-      const from = `/player${id ? `?id=${id}` : ""}`;
+      const from = `/player${idParam ? `?id=${idParam}` : ""}`;
       router.replace(`/login?from=${encodeURIComponent(from)}`);
     }
-  }, [isAuthenticated, isLoading, router, id]);
+  }, [isAuthenticated, isLoading, router, idParam]);
 
   if (isLoading || !isAuthenticated) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
-        <p className="text-white/80">Loading...</p>
-      </div>
+      <main className={styles.page} aria-label="Player page">
+        <div className={styles.loaderWrap}>
+          <Loader2 className={styles.loader} aria-hidden />
+          <span className="sr-only">Loading</span>
+        </div>
+      </main>
+    );
+  }
+
+  if (!movie) {
+    return (
+      <main className={styles.page} aria-label="Player page">
+        <PageTitle>Movie not found</PageTitle>
+        <PageSubtitle>
+          The movie you are looking for does not exist.
+        </PageSubtitle>
+      </main>
     );
   }
 
   return (
-    <div className="min-h-screen bg-black flex flex-col items-center justify-center text-white/80 p-4">
-      <p>Player — watching id: {id ?? "—"}</p>
-    </div>
+    <main className={styles.page} aria-label="Player page">
+      <PageTitle>{movie.title}</PageTitle>
+      <PageSubtitle>{movie.description}</PageSubtitle>
+      <section className={styles.section} aria-label="Video player">
+        <MoviePlayer
+          movie={{
+            id: movie.id,
+            title: movie.title,
+            video_url: movie.video_url,
+          }}
+        />
+      </section>
+      <section className={styles.section} aria-label="Movie information">
+        <MovieMetadata
+          movie={{
+            year: movie.year,
+            rating: movie.rating,
+            tags: movie.genre,
+            cast: movie.cast,
+          }}
+        />
+      </section>
+    </main>
   );
 };
 

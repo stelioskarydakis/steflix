@@ -9,10 +9,12 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/context/AuthContext";
-import { Heart, Play } from "lucide-react";
+import { Heart, Pause, Play } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
+import type videojs from "video.js";
+import { cn } from "@/lib/utils";
 import styles from "./PreviewMovie.module.css";
 
 export type PreviewMovieData = {
@@ -34,8 +36,28 @@ type PreviewMovieProps = {
 
 const PreviewMovie = ({ open, onOpenChange, movie }: PreviewMovieProps) => {
   const [trailerPlaying, setTrailerPlaying] = useState(false);
+  const [isPaused, setIsPaused] = useState(true);
+  const playerRef = useRef<ReturnType<typeof videojs> | null>(null);
   const { isAuthenticated } = useAuth();
   const router = useRouter();
+
+  const onPlayerReady = useCallback((player: ReturnType<typeof videojs>) => {
+    playerRef.current = player;
+    setIsPaused(!player.paused());
+    player.on("play", () => setIsPaused(false));
+    player.on("pause", () => setIsPaused(true));
+    player.on("ended", () => setIsPaused(true));
+  }, []);
+
+  const togglePlayPause = useCallback(() => {
+    const player = playerRef.current;
+    if (!player || player.isDisposed?.()) return;
+    if (player.paused()) {
+      player.play()?.catch(() => {});
+    } else {
+      player.pause();
+    }
+  }, []);
 
   const watchNow = useCallback(() => {
     const playerUrl = `/player?id=${movie.id}`;
@@ -93,21 +115,45 @@ const PreviewMovie = ({ open, onOpenChange, movie }: PreviewMovieProps) => {
                 </span>
               </button>
             ) : (
-              <VideoPlayer
-                options={{
-                  src: movie.video_url,
-                  type: movie.video_url.includes(".m3u8")
-                    ? "application/x-mpegURL"
-                    : "video/mp4",
-                  autoplay: true,
-                  controls: true,
-                  muted: false,
-                  loop: false,
-                  playsInline: true,
-                  fluid: true,
-                }}
-                className={styles.trailerVideo}
-              />
+              <div
+                className={cn(
+                  styles.trailerVideoWrap,
+                  isPaused && styles.trailerVideoWrapPaused
+                )}
+              >
+                <div className={styles.trailerPlayPauseOverlay} aria-hidden />
+                <button
+                  type="button"
+                  className={styles.trailerPlayPauseButton}
+                  onClick={togglePlayPause}
+                  aria-label={isPaused ? "Play" : "Pause"}
+                >
+                  {isPaused ? (
+                    <Play className={styles.trailerPlayPauseIcon} aria-hidden />
+                  ) : (
+                    <Pause
+                      className={styles.trailerPlayPauseIcon}
+                      aria-hidden
+                    />
+                  )}
+                </button>
+                <VideoPlayer
+                  options={{
+                    src: movie.video_url,
+                    type: movie.video_url.includes(".m3u8")
+                      ? "application/x-mpegURL"
+                      : "video/mp4",
+                    autoplay: true,
+                    controls: true,
+                    muted: false,
+                    loop: false,
+                    playsInline: true,
+                    fluid: true,
+                  }}
+                  className={styles.trailerVideo}
+                  onReady={onPlayerReady}
+                />
+              </div>
             )}
           </div>
 

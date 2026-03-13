@@ -1,0 +1,12 @@
+.wrapper {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+}
+
+.video {
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
