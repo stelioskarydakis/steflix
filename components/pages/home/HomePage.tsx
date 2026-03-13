@@ -1,4 +1,4 @@
-import CategoryMovies from "@/components/common/CategoryMovies/CategoryMovies";
+import CategoryMovies from "@/components/pages/home/CategoryMovies/CategoryMovies";
 import Featured from "./Featured/Featured";
 
 const HomePage = () => {
