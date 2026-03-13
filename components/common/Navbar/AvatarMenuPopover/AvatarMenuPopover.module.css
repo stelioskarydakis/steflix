@@ -53,7 +53,14 @@
 }
 
 .logoutLink {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: none;
+  cursor: pointer;
   color: var(--color-red, #e53935) !important;
   text-decoration: none;
   font-size: var(--font-size-sm);
@@ -62,7 +69,26 @@
   transition: opacity 0.2s ease;
 }
 
+.logoutLink:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
 .logoutLink:hover {
   color: var(--color-red, #e53935) !important;
   opacity: 0.9;
+}
+
+.loaderIcon {
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }

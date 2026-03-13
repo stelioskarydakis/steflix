@@ -7,8 +7,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Play } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { useAuth } from "@/context/AuthContext";
+import { Heart, Play } from "lucide-react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import styles from "./PreviewMovie.module.css";
 
@@ -20,6 +23,7 @@ export type PreviewMovieData = {
   thumbnail: string;
   video_url: string;
   description: string;
+  tags?: string[];
 };
 
 type PreviewMovieProps = {
@@ -30,6 +34,18 @@ type PreviewMovieProps = {
 
 const PreviewMovie = ({ open, onOpenChange, movie }: PreviewMovieProps) => {
   const [trailerPlaying, setTrailerPlaying] = useState(false);
+  const { isAuthenticated } = useAuth();
+  const router = useRouter();
+
+  const watchNow = useCallback(() => {
+    const playerUrl = `/player?id=${movie.id}`;
+    if (isAuthenticated) {
+      router.push(playerUrl);
+    } else {
+      router.push(`/login?from=${encodeURIComponent(playerUrl)}`);
+    }
+    onOpenChange(false);
+  }, [isAuthenticated, movie.id, router, onOpenChange]);
 
   const handleOpenChange = useCallback(
     (next: boolean) => {
@@ -53,10 +69,11 @@ const PreviewMovie = ({ open, onOpenChange, movie }: PreviewMovieProps) => {
         aria-describedby="preview-movie-description"
       >
         <DialogHeader className={styles.header}>
-          <DialogTitle className={styles.title}>{movie.title}</DialogTitle>
+          <DialogTitle className={styles.title}>Information</DialogTitle>
         </DialogHeader>
         <div className={styles.body}>
           <div className={styles.thumbnailOrVideo}>
+            <span className={styles.trailerBadge}>Trailer</span>
             {!trailerPlaying ? (
               <button
                 type="button"
@@ -94,13 +111,41 @@ const PreviewMovie = ({ open, onOpenChange, movie }: PreviewMovieProps) => {
             )}
           </div>
 
-          <div className={styles.meta}>
-            <p>{movie.year}</p>
-            <p className={styles.rating}>Rating: {movie.rating}</p>
-          </div>
+          <h3 className={styles.movieTitle}>{movie.title}</h3>
           <p id="preview-movie-description" className={styles.description}>
             {movie.description}
           </p>
+          <div className={styles.yearRating}>
+            <span>Year: {movie.year}</span>
+            <span>Rating: {movie.rating}</span>
+          </div>
+          {(movie.tags?.length ?? 0) > 0 && (
+            <div className={styles.tags}>
+              {(movie.tags ?? []).map((tag) => (
+                <Badge key={tag} variant="outline" className={styles.pill}>
+                  {tag}
+                </Badge>
+              ))}
+            </div>
+          )}
+          <div className={styles.watchRow}>
+            <button
+              type="button"
+              className={styles.watchNowButton}
+              onClick={watchNow}
+            >
+              Watch it now
+            </button>
+            {isAuthenticated && (
+              <button
+                type="button"
+                className={styles.heartButton}
+                aria-label="Add to list"
+              >
+                <Heart aria-hidden />
+              </button>
+            )}
+          </div>
         </div>
       </DialogContent>
     </Dialog>

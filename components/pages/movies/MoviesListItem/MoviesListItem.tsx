@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
-import type { mockAllMovies } from "@/data/mock-content";
 import type { PreviewMovieData } from "@/components/common/PreviewMovie/PreviewMovie";
+import type { Movie } from "@/types/movie";
+import { useAuth } from "@/context/AuthContext";
+import { Heart } from "lucide-react";
+import Image from "next/image";
 import styles from "./MoviesListItem.module.css";
-
-type Movie = (typeof mockAllMovies)[number];
 
 type MoviesListItemProps = {
   movie: Movie;
@@ -20,9 +20,12 @@ const movieToPreviewData = (movie: Movie): PreviewMovieData => ({
   thumbnail: movie.thumbnail,
   video_url: movie.video_url,
   description: movie.description,
+  tags: movie.genre,
 });
 
 const MoviesListItem = ({ movie, onClick }: MoviesListItemProps) => {
+  const { isAuthenticated } = useAuth();
+
   return (
     <button
       type="button"
@@ -37,6 +40,11 @@ const MoviesListItem = ({ movie, onClick }: MoviesListItemProps) => {
         sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
         className={styles.image}
       />
+      {isAuthenticated && (
+        <span className={styles.heart} aria-hidden>
+          <Heart />
+        </span>
+      )}
       <span className={styles.title} aria-hidden="true">
         {movie.title}
       </span>

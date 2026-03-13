@@ -1,13 +1,18 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import LogoLink from "@/components/common/LogoLink/LogoLink";
 import AvatarMenuPopover from "@/components/common/Navbar/AvatarMenuPopover/AvatarMenuPopover";
 import MobileMenuPopover from "@/components/common/Navbar/MobileMenuPopover/MobileMenuPopover";
 import { NAV_LINKS } from "@/constants/nav-links";
+import { useAuth } from "@/context/AuthContext";
 import { Search } from "lucide-react";
 import Link from "next/link";
 import styles from "./Navbar.module.css";
 
 const Navbar = () => {
+  const { isAuthenticated, isLoading, user } = useAuth();
+
   return (
     <header className={styles.header} role="banner">
       <div className={styles.container}>
@@ -35,16 +40,28 @@ const Navbar = () => {
           >
             <Search className={styles.searchIcon} />
           </Button>
-          <Link href="/login" className={styles.textLink}>
-            Login
-          </Link>
-          <Link href="/signup" className={styles.textLink}>
-            Sign Up
-          </Link>
-          <AvatarMenuPopover
-            avatarClassName={styles.avatar}
-            avatarFallbackClassName={styles.avatarFallback}
-          />
+          {!isLoading && (
+            <>
+              {isAuthenticated ? (
+                <>
+                  <AvatarMenuPopover
+                    user={user}
+                    avatarClassName={styles.avatar}
+                    avatarFallbackClassName={styles.avatarFallback}
+                  />
+                </>
+              ) : (
+                <>
+                  <Link href="/login" className={styles.textLink}>
+                    Login
+                  </Link>
+                  <Link href="/signup" className={styles.textLink}>
+                    Sign Up
+                  </Link>
+                </>
+              )}
+            </>
+          )}
           <div className={styles.mobileHamburger}>
             <MobileMenuPopover />
           </div>

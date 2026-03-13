@@ -1,10 +1,6 @@
-"use client";
-
+import type { Movie } from "@/types/movie";
 import Image from "next/image";
-import type { mockAllMovies } from "@/data/mock-content";
 import styles from "./CarouselItem.module.css";
-
-type Movie = (typeof mockAllMovies)[number];
 
 type CarouselItemProps = {
   movie: Movie;
