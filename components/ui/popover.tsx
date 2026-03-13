@@ -9,8 +9,15 @@ function Popover({ ...props }: PopoverPrimitive.Root.Props) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />
 }
 
-function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
-  return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />
+function PopoverTrigger({ id: idProp, ...props }: PopoverPrimitive.Trigger.Props) {
+  const stableId = React.useId()
+  return (
+    <PopoverPrimitive.Trigger
+      data-slot="popover-trigger"
+      id={idProp ?? stableId}
+      {...props}
+    />
+  )
 }
 
 function PopoverContent({
