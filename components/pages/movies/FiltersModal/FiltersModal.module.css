@@ -1,0 +1,45 @@
+.container {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.triggerButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #404040;
+  background-color: #111111;
+  color: #f5f5f5;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.triggerButton:hover {
+  background-color: #ffffff;
+  color: #171717;
+}
+
+.triggerIcon {
+  width: 14px;
+  height: 14px;
+}
+
+.triggerLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.content {
+  max-width: 480px;
+  background-color: #111111 !important;
+  color: #f5f5f5;
+  border-radius: 16px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

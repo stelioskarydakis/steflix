@@ -1,0 +1,256 @@
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 2rem 0;
+}
+
+.filtersHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.filtersHeaderRow {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search {
+  flex: 0 1 520px;
+  max-width: 520px;
+}
+
+.controls {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sort {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sortGroup {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dropdownGroup {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+}
+
+.filtersBody {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.inlineFilters {
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  min-width: 575px;
+}
+
+.modalFilters {
+  display: none;
+}
+
+.modalFiltersInner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modalFiltersInner .controls {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.modalFiltersInner .dropdownGroup {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+.modalFiltersInner .sort {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.modalFiltersInner .sortGroup {
+  width: 100%;
+}
+
+.searchInput {
+  background-color: #111111;
+  border-color: #404040;
+  color: #f5f5f5;
+  outline: none;
+}
+
+.searchInput:focus,
+.searchInput:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #e5e5e5;
+  border-color: #ffffff;
+}
+
+.searchInput::placeholder {
+  color: #737373;
+}
+
+.dropdownTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid #404040;
+  background-color: #111111;
+  color: #f5f5f5;
+  font-size: 0.875rem;
+  min-width: 140px;
+  cursor: pointer;
+}
+
+.yearTrigger {
+  min-width: 120px;
+  max-width: 140px;
+}
+
+.castTrigger {
+  min-width: 140px;
+  max-width: 175px;
+}
+
+.yearContent {
+  width: 140px;
+}
+
+.castContent {
+  width: 175px;
+}
+
+.dropdownTriggerChevron {
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.dropdownContent {
+  padding: 0;
+  border-color: #404040;
+  background-color: #ffffff;
+  color: #171717;
+}
+
+.dropdownList {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 4px 0;
+  font-size: 0.875rem;
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 6px 12px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dropdownItem:hover {
+  background-color: #e5e5e5;
+}
+
+.dropdownItemLabel {
+  display: block;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sortLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #e5e5e5;
+}
+
+.sortButton {
+  min-width: 75px;
+  height: 36px;
+  border-color: #404040;
+  background-color: #000000;
+  color: #f5f5f5;
+  cursor: pointer;
+}
+
+.sortButton:hover {
+  background-color: #ffffff;
+  color: #171717;
+}
+
+.sortIcon {
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+}
+
+.sortButtonLabel {
+  font-size: 0.75rem;
+}
+
+@media (max-width: 1024px) {
+  .filters {
+    padding-inline: 1rem;
+  }
+
+  .filtersHeaderRow {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .controls {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .dropdownGroup {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .search {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .inlineFilters {
+    display: none;
+  }
+
+  .modalFilters {
+    display: block;
+  }
+}
