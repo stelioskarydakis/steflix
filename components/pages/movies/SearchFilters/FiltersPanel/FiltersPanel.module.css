@@ -1,0 +1,41 @@
+.root {
+  display: contents;
+}
+
+.rootModal {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.controls {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dropdownGroup {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+}
+
+.rootModal .controls {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.rootModal .dropdownGroup {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+.sortModal {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.sortModal .sortGroup {
+  width: 100%;
+}

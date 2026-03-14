@@ -1,0 +1,107 @@
+.sort {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sortGroup {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sortLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #e5e5e5;
+}
+
+.sortButton {
+  min-width: 75px;
+  height: 36px;
+  border-color: #404040;
+  background-color: #000000;
+  color: #f5f5f5;
+  cursor: pointer;
+}
+
+.sortButton:hover {
+  background-color: #ffffff;
+  color: #171717;
+}
+
+.sortIcon {
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+}
+
+.sortButtonLabel {
+  font-size: 0.75rem;
+}
+
+.clearFiltersBtn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  background: transparent;
+  color: #f5f5f5;
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .clearFiltersBtn {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+.clearFiltersBtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.clearFiltersBtn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.clearFiltersBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.clearFiltersBtnActive {
+  background: #ffffff;
+  color: #171717;
+  border-color: #ffffff;
+}
+
+.clearFiltersBtnActive:hover:not(:disabled) {
+  background: #e5e5e5;
+  color: #171717;
+}
+
+.clearFiltersBtnActive:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.clearFiltersIcon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+@media (max-width: 1024px) {
+  .clearFiltersIcon {
+    width: 1rem;
+    height: 1rem;
+  }
+}

@@ -62,7 +62,14 @@
 }
 
 .searchButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.375rem;
   color: var(--color-text-muted);
+  text-decoration: none;
 }
 
 .searchButton:hover {

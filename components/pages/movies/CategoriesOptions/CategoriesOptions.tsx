@@ -1,27 +1,19 @@
- "use client"
+"use client";
 
-import { useState } from "react"
-
-import { Badge } from "@/components/ui/badge"
-import { filterCategories } from "@/data/mock-filters"
-
-import styles from "./CategoriesOptions.module.css"
+import { Badge } from "@/components/ui/badge";
+import { useMoviesFilter } from "@/contexts/MoviesFilterContext";
+import { cn } from "@/lib/utils";
+import styles from "./CategoriesOptions.module.css";
 
 const CategoriesOptions = () => {
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([])
-
-  const toggleCategory = (category: string) => {
-    setSelectedCategories((prev) =>
-      prev.includes(category)
-        ? prev.filter((c) => c !== category)
-        : [...prev, category]
-    )
-  }
+  const { state, toggleCategory, filterOptions } = useMoviesFilter();
+  const selectedCategories = state.categories;
+  const filterCategories = filterOptions?.categories ?? [];
 
   return (
     <div className={styles.categories} aria-label="Filter by categories">
       {filterCategories.map((category) => {
-        const isActive = selectedCategories.includes(category)
+        const isActive = selectedCategories.includes(category);
 
         return (
           <button
@@ -29,20 +21,19 @@ const CategoriesOptions = () => {
             type="button"
             onClick={() => toggleCategory(category)}
             aria-pressed={isActive}
-            className={styles.categoryButton}
+            className={cn(styles.categoryButton, isActive && styles.categoryButtonActive)}
           >
             <Badge
               variant={isActive ? "active" : "outline"}
-              className={styles.categoryBadge}
+              className={cn(styles.categoryBadge, isActive && styles.categoryBadgeActive)}
             >
               {category}
             </Badge>
           </button>
-        )
+        );
       })}
     </div>
-  )
-}
+  );
+};
 
-export default CategoriesOptions
-
+export default CategoriesOptions;

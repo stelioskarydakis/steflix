@@ -1,7 +1,11 @@
 import styles from "./PageSubtitle.module.css";
 
-const PageSubtitle = ({ children }: { children: React.ReactNode }) => {
-  return <p className={styles.subtitle}>{children}</p>;
+const PageSubtitle = ({ children, id }: { children: React.ReactNode; id?: string }) => {
+  return (
+    <p id={id} className={styles.subtitle}>
+      {children}
+    </p>
+  );
 };
 
 export default PageSubtitle;

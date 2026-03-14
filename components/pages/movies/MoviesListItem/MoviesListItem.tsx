@@ -2,11 +2,7 @@
 
 import type { PreviewMovieData } from "@/components/common/PreviewMovie/PreviewMovie";
 import type { Movie } from "@/types/movie";
-import { useAuth } from "@/context/AuthContext";
-import { useMyList } from "@/hooks/useMyList";
-import { Heart } from "lucide-react";
 import Image from "next/image";
-import { cn } from "@/lib/utils";
 import styles from "./MoviesListItem.module.css";
 
 type MoviesListItemProps = {
@@ -26,21 +22,22 @@ const movieToPreviewData = (movie: Movie): PreviewMovieData => ({
 });
 
 const MoviesListItem = ({ movie, onClick }: MoviesListItemProps) => {
-  const { isAuthenticated } = useAuth();
-  const { isSaved, toggle } = useMyList();
-  const saved = isSaved(movie.id);
+  const handleCardClick = () => onClick(movieToPreviewData(movie));
 
-  const handleHeartClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    toggle(movie.id);
+  const handleCardKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      handleCardClick();
+    }
   };
 
   return (
-    <button
-      type="button"
+    <div
+      role="button"
+      tabIndex={0}
       className={styles.root}
-      onClick={() => onClick(movieToPreviewData(movie))}
+      onClick={handleCardClick}
+      onKeyDown={handleCardKeyDown}
       aria-label={`Open preview for ${movie.title}`}
     >
       <Image
@@ -50,24 +47,10 @@ const MoviesListItem = ({ movie, onClick }: MoviesListItemProps) => {
         sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
         className={styles.image}
       />
-      {isAuthenticated && (
-        <button
-          type="button"
-          className={cn(styles.heartButton, saved && styles.heartButtonActive)}
-          onClick={handleHeartClick}
-          aria-label={saved ? `Remove ${movie.title} from My List` : `Add ${movie.title} to My List`}
-        >
-          <Heart
-            className={styles.heartIcon}
-            aria-hidden
-            fill={saved ? "currentColor" : "none"}
-          />
-        </button>
-      )}
       <span className={styles.title} aria-hidden="true">
         {movie.title}
       </span>
-    </button>
+    </div>
   );
 };
 

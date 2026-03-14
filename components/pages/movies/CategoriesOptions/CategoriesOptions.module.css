@@ -28,6 +28,20 @@
   font-size: 0.75rem;
   cursor: pointer;
   flex: 0 0 auto;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  padding: 0;
+  background: transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.categoryButton:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.categoryButtonActive {
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
 .categoryBadge {
@@ -38,6 +52,17 @@
 }
 
 .categoryBadge:hover {
-  background-color: #ffffff;
-  color: #171717;
+  background-color: #262626;
+  color: #f5f5f5;
+}
+
+.categoryBadgeActive {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #171717 !important;
+}
+
+.categoryButtonActive .categoryBadgeActive:hover {
+  background-color: #e5e5e5 !important;
+  color: #171717 !important;
 }

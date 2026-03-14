@@ -1,44 +1,78 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { mockAllMovies } from "@/data/mock-content";
 import PreviewMovie from "@/components/common/PreviewMovie/PreviewMovie";
 import type { PreviewMovieData } from "@/components/common/PreviewMovie/PreviewMovie";
+import { useMoviesFilter } from "@/contexts/MoviesFilterContext";
+import SearchSkeleton from "../SearchSkeleton/SearchSkeleton";
 import MoviesListItem from "../MoviesListItem/MoviesListItem";
 import styles from "./MoviesList.module.css";
 
-const PAGE_SIZE = 8;
-const TOTAL_PAGES = Math.ceil(mockAllMovies.length / PAGE_SIZE);
-
 const MoviesList = () => {
-  const [currentPage, setCurrentPage] = useState(1);
+  const {
+    movies,
+    total,
+    page,
+    totalPages,
+    setPage,
+    moviesLoading,
+    moviesError,
+  } = useMoviesFilter();
+
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewMovie, setPreviewMovie] = useState<PreviewMovieData | null>(null);
-
-  const movies = useMemo(() => {
-    const start = (currentPage - 1) * PAGE_SIZE;
-    return mockAllMovies.slice(start, start + PAGE_SIZE);
-  }, [currentPage]);
 
   const handleItemClick = (movie: PreviewMovieData) => {
     setPreviewMovie(movie);
     setPreviewOpen(true);
   };
 
-  const goToPrev = () => {
-    setCurrentPage((p) => Math.max(1, p - 1));
-  };
+  const goToPrev = () => setPage(Math.max(1, page - 1));
+  const goToNext = () => setPage(Math.min(totalPages, page + 1));
 
-  const goToNext = () => {
-    setCurrentPage((p) => Math.min(TOTAL_PAGES, p + 1));
-  };
+  if (moviesLoading) {
+    return <SearchSkeleton />;
+  }
+
+  if (movies.length === 0 && !moviesError) {
+    return (
+      <section
+        className={styles.centeredMessage}
+        aria-label="No movies found"
+        role="status"
+        aria-live="polite"
+      >
+        <p className={styles.empty}>
+          No movies match your filters. Try adjusting search or filters.
+        </p>
+      </section>
+    );
+  }
+
+  if (movies.length === 0 && moviesError) {
+    return (
+      <section
+        className={styles.centeredMessage}
+        aria-label="Error loading movies"
+        role="alert"
+        aria-live="assertive"
+      >
+        <p className={styles.error}>{moviesError}</p>
+      </section>
+    );
+  }
 
   return (
     <>
+      {moviesError && (
+        <div className={styles.errorBanner} role="alert">
+          {moviesError}
+        </div>
+      )}
       <section
         className={styles.list}
-        aria-label={`Movie results, showing ${movies.length} of ${mockAllMovies.length} movies`}
+        aria-label={`Movie results, showing ${movies.length} of ${total} movies`}
         role="list"
       >
         {movies.map((movie) => (
@@ -50,29 +84,29 @@ const MoviesList = () => {
 
       <nav
         className={styles.pagination}
-        aria-label={`Movies list pagination, page ${currentPage} of ${TOTAL_PAGES}`}
+        aria-label={`Movies list pagination, page ${page} of ${totalPages}`}
       >
         <span className={styles.paginationSrOnly}>
-          Page {currentPage} of {TOTAL_PAGES}
+          Page {page} of {totalPages}
         </span>
         <button
           type="button"
           className={styles.pageButton}
           onClick={goToPrev}
-          disabled={currentPage <= 1}
+          disabled={page <= 1}
           aria-label="Previous page"
         >
           <ChevronLeft className={styles.arrow} />
         </button>
 
-        {Array.from({ length: TOTAL_PAGES }, (_, i) => i + 1).map((pageNum) => (
+        {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
           <button
             key={pageNum}
             type="button"
-            className={`${styles.pageButton} ${currentPage === pageNum ? styles.pageButtonActive : ""}`}
-            onClick={() => setCurrentPage(pageNum)}
+            className={`${styles.pageButton} ${page === pageNum ? styles.pageButtonActive : ""}`}
+            onClick={() => setPage(pageNum)}
             aria-label={`Page ${pageNum}`}
-            aria-current={currentPage === pageNum ? "page" : undefined}
+            aria-current={page === pageNum ? "page" : undefined}
           >
             {pageNum}
           </button>
@@ -82,7 +116,7 @@ const MoviesList = () => {
           type="button"
           className={styles.pageButton}
           onClick={goToNext}
-          disabled={currentPage >= TOTAL_PAGES}
+          disabled={page >= totalPages}
           aria-label="Next page"
         >
           <ChevronRight className={styles.arrow} />

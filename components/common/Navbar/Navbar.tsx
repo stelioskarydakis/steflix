@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import LogoLink from "@/components/common/LogoLink/LogoLink";
 import AvatarMenuPopover from "@/components/common/Navbar/AvatarMenuPopover/AvatarMenuPopover";
 import MobileMenuPopover from "@/components/common/Navbar/MobileMenuPopover/MobileMenuPopover";
@@ -31,15 +30,13 @@ const Navbar = () => {
           </nav>
         </div>
         <div className={styles.right}>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
+          <Link
+            href="/movies"
             className={styles.searchButton}
-            aria-label="Search"
+            aria-label="Go to movies search"
           >
             <Search className={styles.searchIcon} />
-          </Button>
+          </Link>
           {!isLoading && (
             <>
               {isAuthenticated ? (
