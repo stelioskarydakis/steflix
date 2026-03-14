@@ -7,12 +7,14 @@ import PageSubtitle from "@/components/common/PageSubtitle/PageSubtitle";
 import HorizontalCarousel from "@/components/common/HorizontalCarousel/HorizontalCarousel";
 import type { FakeMyListContent } from "@/lib/content-api";
 import { useAuth } from "@/context/AuthContext";
+import { useWatchHistory } from "@/hooks/useWatchHistory";
 import { Loader2 } from "lucide-react";
 import styles from "./MyListPage.module.css";
 
 const MyListPage = () => {
   const router = useRouter();
   const { isAuthenticated, isLoading } = useAuth();
+  const { getContinueWatching } = useWatchHistory();
   const [data, setData] = useState<FakeMyListContent | null>(null);
 
   useEffect(() => {
@@ -64,7 +66,8 @@ const MyListPage = () => {
     );
   }
 
-  const { saved, continueWatching } = data.categories;
+  const { saved } = data.categories;
+  const continueWatching = getContinueWatching();
 
   return (
     <main className={styles.page} aria-label="My list page">

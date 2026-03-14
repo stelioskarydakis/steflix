@@ -1,14 +1,14 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
-import { Menu } from "lucide-react";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { NAV_LINKS } from "@/constants/nav-links";
+import { Menu } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
 import styles from "./MobileMenuPopover.module.css";
 
 const MobileMenuPopover = () => {
@@ -16,10 +16,7 @@ const MobileMenuPopover = () => {
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger
-        className={styles.hamburgerButton}
-        aria-label="Open menu"
-      >
+      <PopoverTrigger className={styles.hamburgerButton} aria-label="Open menu">
         <Menu className={styles.hamburgerIcon} />
       </PopoverTrigger>
       <PopoverContent

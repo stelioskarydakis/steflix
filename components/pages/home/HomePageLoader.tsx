@@ -1,6 +1,8 @@
 "use client";
 
+import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
+import { useWatchHistory } from "@/hooks/useWatchHistory";
 import type { HomepageContent } from "@/lib/content-api";
 import { useEffect, useState } from "react";
 import CategoryMoviesSkeleton from "./CategoryMoviesSkeleton/CategoryMoviesSkeleton";
@@ -10,6 +12,8 @@ import HomePage from "./HomePage";
 const HomePageLoader = () => {
   const [data, setData] = useState<HomepageContent | null>(null);
   const { showToast } = useToast();
+  const { isAuthenticated } = useAuth();
+  const { getContinueWatching } = useWatchHistory();
 
   useEffect(() => {
     let isMounted = true;
@@ -45,8 +49,9 @@ const HomePageLoader = () => {
     );
   }
 
-  const { trending, sciFi, featured, continueWatching } = data.categories;
+  const { trending, sciFi, featured } = data.categories;
   const featuredMovie = featured[0] ?? trending[0];
+  const continueWatching = isAuthenticated ? getContinueWatching() : [];
 
   return (
     <HomePage
