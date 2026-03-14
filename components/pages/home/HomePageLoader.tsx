@@ -45,11 +45,16 @@ const HomePageLoader = () => {
     );
   }
 
-  const { trending, sciFi, featured } = data.categories;
+  const { trending, sciFi, featured, continueWatching } = data.categories;
   const featuredMovie = featured[0] ?? trending[0];
 
   return (
-    <HomePage featured={featuredMovie} trending={trending} sciFi={sciFi} />
+    <HomePage
+      featured={featuredMovie}
+      trending={trending}
+      sciFi={sciFi}
+      continueWatching={continueWatching}
+    />
   );
 };
 

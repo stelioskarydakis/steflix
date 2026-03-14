@@ -6,14 +6,17 @@ type HomePageProps = {
   featured: Movie;
   trending: Movie[];
   sciFi: Movie[];
+  continueWatching?: Movie[];
 };
 
-const HomePage = ({ featured, trending, sciFi }: HomePageProps) => {
+const HomePage = ({ featured, trending, sciFi, continueWatching = [] }: HomePageProps) => {
   return (
     <>
       <Featured movie={featured} />
       <CategoryMovies type="trending" slides={trending} />
-      <CategoryMovies type="continue-watching" />
+      {continueWatching.length > 0 && (
+        <CategoryMovies type="continue-watching" slides={continueWatching} />
+      )}
       <CategoryMovies type="sci-fi" slides={sciFi} />
     </>
   );

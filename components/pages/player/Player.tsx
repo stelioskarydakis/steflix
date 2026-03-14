@@ -59,6 +59,7 @@ const Player = () => {
             id: movie.id,
             title: movie.title,
             video_url: movie.video_url,
+            duration: movie.duration,
           }}
         />
       </section>

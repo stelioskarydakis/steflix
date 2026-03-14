@@ -3,8 +3,10 @@
 import type { PreviewMovieData } from "@/components/common/PreviewMovie/PreviewMovie";
 import type { Movie } from "@/types/movie";
 import { useAuth } from "@/context/AuthContext";
+import { useMyList } from "@/hooks/useMyList";
 import { Heart } from "lucide-react";
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 import styles from "./MoviesListItem.module.css";
 
 type MoviesListItemProps = {
@@ -25,6 +27,14 @@ const movieToPreviewData = (movie: Movie): PreviewMovieData => ({
 
 const MoviesListItem = ({ movie, onClick }: MoviesListItemProps) => {
   const { isAuthenticated } = useAuth();
+  const { isSaved, toggle } = useMyList();
+  const saved = isSaved(movie.id);
+
+  const handleHeartClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggle(movie.id);
+  };
 
   return (
     <button
@@ -41,9 +51,18 @@ const MoviesListItem = ({ movie, onClick }: MoviesListItemProps) => {
         className={styles.image}
       />
       {isAuthenticated && (
-        <span className={styles.heart} aria-hidden>
-          <Heart />
-        </span>
+        <button
+          type="button"
+          className={cn(styles.heartButton, saved && styles.heartButtonActive)}
+          onClick={handleHeartClick}
+          aria-label={saved ? `Remove ${movie.title} from My List` : `Add ${movie.title} to My List`}
+        >
+          <Heart
+            className={styles.heartIcon}
+            aria-hidden
+            fill={saved ? "currentColor" : "none"}
+          />
+        </button>
       )}
       <span className={styles.title} aria-hidden="true">
         {movie.title}

@@ -108,7 +108,10 @@ const HorizontalCarousel = ({
                 className={styles.embla__slideButton}
                 onClick={() => handleItemClick(movie)}
               >
-                <CarouselItem movie={movie} />
+                <CarouselItem
+                  movie={movie}
+                  showProgressBar={type === "continue-watching"}
+                />
               </button>
             </div>
           ))}
