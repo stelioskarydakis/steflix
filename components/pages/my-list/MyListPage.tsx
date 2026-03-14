@@ -1,30 +1,39 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import PageTitle from "@/components/common/PageTitle/PageTitle";
 import PageSubtitle from "@/components/common/PageSubtitle/PageSubtitle";
 import HorizontalCarousel from "@/components/common/HorizontalCarousel/HorizontalCarousel";
+import type { FakeMyListContent } from "@/lib/content-api";
 import { useAuth } from "@/context/AuthContext";
-import { mockAllMovies } from "@/data/mock-content";
 import { Loader2 } from "lucide-react";
-import { useMemo } from "react";
 import styles from "./MyListPage.module.css";
-
-const SAVED_COUNT = 7;
-const CONTINUE_WATCHING_COUNT = 3;
 
 const MyListPage = () => {
   const router = useRouter();
   const { isAuthenticated, isLoading } = useAuth();
-  const savedMovies = useMemo(
-    () => mockAllMovies.slice(0, SAVED_COUNT),
-    []
-  );
-  const continueWatchingMovies = useMemo(
-    () => mockAllMovies.slice(SAVED_COUNT, SAVED_COUNT + CONTINUE_WATCHING_COUNT),
-    []
-  );
+  const [data, setData] = useState<FakeMyListContent | null>(null);
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    let isMounted = true;
+    const load = async () => {
+      try {
+        const res = await fetch("/api/my-list");
+        if (!res.ok) return;
+        const json = (await res.json()) as FakeMyListContent;
+        if (!isMounted) return;
+        setData(json);
+      } catch {
+        setData(null);
+      }
+    };
+    load();
+    return () => {
+      isMounted = false;
+    };
+  }, [isAuthenticated]);
 
   useEffect(() => {
     if (isLoading) return;
@@ -44,24 +53,41 @@ const MyListPage = () => {
     );
   }
 
+  if (!data) {
+    return (
+      <main className={styles.page} aria-label="My list page">
+        <div className={styles.loaderWrap}>
+          <Loader2 className={styles.loader} aria-hidden />
+          <span className="sr-only">Loading</span>
+        </div>
+      </main>
+    );
+  }
+
+  const { saved, continueWatching } = data.categories;
+
   return (
     <main className={styles.page} aria-label="My list page">
       <PageTitle>My List</PageTitle>
       <PageSubtitle>
         Your saved titles and where you left off.
       </PageSubtitle>
-      <section
-        className={styles.section}
-        aria-label="Continue watching"
-      >
-        <HorizontalCarousel
-          type="continue-watching"
-          slides={continueWatchingMovies}
-        />
-      </section>
-      <section className={styles.section} aria-label="Saved">
-        <HorizontalCarousel type="saved" slides={savedMovies} />
-      </section>
+      {continueWatching.length > 0 && (
+        <section
+          className={styles.section}
+          aria-label="Continue watching"
+        >
+          <HorizontalCarousel
+            type="continue-watching"
+            slides={continueWatching}
+          />
+        </section>
+      )}
+      {saved.length > 0 && (
+        <section className={styles.section} aria-label="Saved">
+          <HorizontalCarousel type="saved" slides={saved} />
+        </section>
+      )}
     </main>
   );
 };

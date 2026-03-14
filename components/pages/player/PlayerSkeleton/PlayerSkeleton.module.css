@@ -1,0 +1,83 @@
+.page {
+  padding-bottom: 2rem;
+}
+
+.header {
+  padding: 1.5rem 0 0.5rem;
+}
+
+.skeletonTitle,
+.skeletonSubtitle {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.skeletonTitle {
+  width: 40%;
+  max-width: 320px;
+  height: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.skeletonSubtitle {
+  width: 60%;
+  max-width: 420px;
+  height: 0.9rem;
+}
+
+.videoSection {
+  padding: 1.5rem 0 1rem;
+}
+
+.videoSkeleton {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.metaSection {
+  padding: 1rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+  max-width: 420px;
+}
+
+.metaRow {
+  height: 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.skeletonTitle::after,
+.skeletonSubtitle::after,
+.videoSkeleton::after,
+.metaRow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: skeleton-shimmer 1.2s infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+

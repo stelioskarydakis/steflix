@@ -22,6 +22,7 @@ type VideoPlayerProps = {
   className?: string;
   onReady?: (player: ReturnType<typeof videojs>) => void;
   onCanPlay?: () => void;
+  onBeforeDispose?: (player: ReturnType<typeof videojs>) => void;
 };
 
 const VideoPlayer = ({
@@ -29,15 +30,19 @@ const VideoPlayer = ({
   className,
   onReady,
   onCanPlay,
+  onBeforeDispose,
 }: VideoPlayerProps) => {
   const videoRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<ReturnType<typeof videojs> | null>(null);
+  const onBeforeDisposeRef = useRef(onBeforeDispose);
+
+  useEffect(() => {
+    onBeforeDisposeRef.current = onBeforeDispose;
+  }, [onBeforeDispose]);
 
   const sourceType =
     options.type ??
-    (options.src.includes(".m3u8")
-      ? "application/x-mpegURL"
-      : "video/mp4");
+    (options.src.includes(".m3u8") ? "application/x-mpegURL" : "video/mp4");
 
   useEffect(() => {
     if (!videoRef.current || !options.src) return;
@@ -97,6 +102,7 @@ const VideoPlayer = ({
     const player = playerRef.current;
     return () => {
       if (player && !player.isDisposed()) {
+        onBeforeDisposeRef.current?.(player);
         player.dispose();
         playerRef.current = null;
       }

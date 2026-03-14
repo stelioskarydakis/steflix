@@ -8,7 +8,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/dune/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerFun.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 155,
+    duration: 60,
     description:
       "Paul Atreides, a brilliant young man born into a great destiny.",
     cast: ["Timothee Chalamet", "Rebecca Ferguson", "Oscar Isaac"],
@@ -23,7 +23,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/grandbudapest/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerBlazes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 99,
+    duration: 15,
     description: "A writer encounters the owner of an aging high-class hotel.",
     cast: ["Ralph Fiennes", "Tony Revolori", "Saoirse Ronan"],
     watchProgress: 0,
@@ -37,7 +37,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/madmax/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerBlazes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 120,
+    duration: 15,
     description:
       "In a post-apocalyptic wasteland, Max joins Furiosa in a war rig run.",
     cast: ["Tom Hardy", "Charlize Theron", "Nicholas Hoult"],
@@ -52,7 +52,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/parasite/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerEscapes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 132,
+    duration: 15,
     description:
       "A poor family schemes to become employed by a wealthy household.",
     cast: ["Song Kang-ho", "Lee Sun-kyun", "Cho Yeo-jeong"],
@@ -67,7 +67,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/inception/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerFun.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 148,
+    duration: 60,
     description:
       "A thief who steals from dreams is offered a chance at redemption.",
     cast: ["Leonardo DiCaprio", "Joseph Gordon-Levitt", "Elliot Page"],
@@ -82,7 +82,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/superbad/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerJoyrides.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 113,
+    duration: 15,
     description:
       "Two co-dependent high school friends try to score alcohol for a party.",
     cast: ["Jonah Hill", "Michael Cera", "Christopher Mintz-Plasse"],
@@ -97,7 +97,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/johnwick/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerEscapes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 101,
+    duration: 15,
     description: "An ex-hitman comes out of retirement to avenge his dog.",
     cast: ["Keanu Reeves", "Michael Nyqvist", "Alfie Allen"],
     watchProgress: 0,
@@ -111,7 +111,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/getout/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerJoyrides.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 104,
+    duration: 15,
     description:
       "A young African-American visits his white girlfriend's family estate.",
     cast: ["Daniel Kaluuya", "Allison Williams", "Catherine Keener"],
@@ -126,7 +126,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/lalaland/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerFun.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 128,
+    duration: 60,
     description:
       "A jazz pianist and an aspiring actress fall in love in Los Angeles.",
     cast: ["Ryan Gosling", "Emma Stone", "John Legend"],
@@ -141,7 +141,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/darkknight/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerBlazes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 152,
+    duration: 15,
     description:
       "Batman must accept one of the greatest tests to fight injustice.",
     cast: ["Christian Bale", "Heath Ledger", "Aaron Eckhart"],
@@ -156,7 +156,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/bridesmaids/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerBlazes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 125,
+    duration: 15,
     description:
       "Competition between the maid of honor and a bridesmaid escalates.",
     cast: ["Kristen Wiig", "Maya Rudolph", "Rose Byrne"],
@@ -171,7 +171,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/mifallback/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerEscapes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 147,
+    duration: 15,
     description:
       "Ethan Hunt and his team race against time after a mission goes wrong.",
     cast: ["Tom Cruise", "Henry Cavill", "Ving Rhames"],
@@ -186,7 +186,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/hereditary/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerFun.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 127,
+    duration: 60,
     description:
       "A family unravels after the death of their secretive grandmother.",
     cast: ["Toni Collette", "Alex Wolff", "Milady Shapiro"],
@@ -201,7 +201,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/beforesunrise/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerJoyrides.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 101,
+    duration: 15,
     description:
       "A young man and woman meet on a train and spend one evening in Vienna.",
     cast: ["Ethan Hawke", "Julie Delpy"],
@@ -216,7 +216,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/matrix/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerEscapes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 136,
+    duration: 15,
     description: "A computer hacker learns about the true nature of reality.",
     cast: ["Keanu Reeves", "Laurence Fishburne", "Carrie-Anne Moss"],
     watchProgress: 0,
@@ -230,7 +230,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/shaunofthedead/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerJoyrides.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 99,
+    duration: 15,
     description:
       "A man decides to turn his moribund life around during a zombie outbreak.",
     cast: ["Simon Pegg", "Nick Frost", "Kate Ashfield"],
@@ -245,7 +245,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/nocountry/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerFun.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 122,
+    duration: 60,
     description:
       "Violence and mayhem ensue after a hunter finds a stash of drug money.",
     cast: ["Javier Bardem", "Josh Brolin", "Tommy Lee Jones"],
@@ -260,7 +260,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/eternalsunshine/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerBlazes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 108,
+    duration: 15,
     description:
       "A couple undergo a procedure to erase each other from their memories.",
     cast: ["Jim Carrey", "Kate Winslet", "Tom Wilkinson"],
@@ -275,7 +275,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/diehard/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerBlazes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 132,
+    duration: 15,
     description:
       "A cop battles terrorists who have taken over a Los Angeles skyscraper.",
     cast: ["Bruce Willis", "Alan Rickman", "Bonnie Bedelia"],
@@ -290,7 +290,7 @@ export const mockAllMovies = [
     thumbnail: "https://picsum.photos/seed/bigshort/500/750",
     video_url:
       "https://ik.imagekit.io/ftlr0yu5q/ForBiggerEscapes.mp4/ik-master.m3u8?tr=sr-240_360_480_720_1080",
-    duration: 130,
+    duration: 15,
     description: "Investors bet against the housing market in the mid-2000s.",
     cast: ["Christian Bale", "Steve Carell", "Ryan Gosling"],
     watchProgress: 0,

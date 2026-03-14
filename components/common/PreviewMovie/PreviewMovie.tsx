@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/context/AuthContext";
+import { useMyList } from "@/hooks/useMyList";
 import { Heart, Pause, Play } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -39,7 +40,9 @@ const PreviewMovie = ({ open, onOpenChange, movie }: PreviewMovieProps) => {
   const [isPaused, setIsPaused] = useState(true);
   const playerRef = useRef<ReturnType<typeof videojs> | null>(null);
   const { isAuthenticated } = useAuth();
+  const { isSaved, toggle } = useMyList();
   const router = useRouter();
+  const saved = isSaved(movie.id);
 
   const onPlayerReady = useCallback((player: ReturnType<typeof videojs>) => {
     playerRef.current = player;
@@ -185,10 +188,15 @@ const PreviewMovie = ({ open, onOpenChange, movie }: PreviewMovieProps) => {
             {isAuthenticated && (
               <button
                 type="button"
-                className={styles.heartButton}
-                aria-label="Add to list"
+                className={cn(styles.heartButton, saved && styles.heartButtonActive)}
+                onClick={() => toggle(movie.id)}
+                aria-label={saved ? `Remove ${movie.title} from My List` : `Add ${movie.title} to My List`}
               >
-                <Heart aria-hidden />
+                <Heart
+                  className={styles.heartIcon}
+                  aria-hidden
+                  fill={saved ? "currentColor" : "none"}
+                />
               </button>
             )}
           </div>

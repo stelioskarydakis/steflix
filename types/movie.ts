@@ -1,3 +1,13 @@
-import type { mockAllMovies } from "@/data/mock-content";
-
-export type Movie = (typeof mockAllMovies)[number];
+export type Movie = {
+  id: number;
+  title: string;
+  year: number;
+  genre: string[];
+  rating: number;
+  thumbnail: string;
+  video_url: string;
+  duration: number;
+  description: string;
+  cast: string[];
+  watchProgress: number;
+};
