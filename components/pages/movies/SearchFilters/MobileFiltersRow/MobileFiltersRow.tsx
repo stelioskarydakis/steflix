@@ -6,7 +6,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { useMoviesFilter } from "@/contexts/MoviesFilterContext";
+import { useMoviesFilter } from "@/context/MoviesFilterContext";
 import FiltersModal from "../../FiltersModal/FiltersModal";
 import FiltersPanel from "../FiltersPanel/FiltersPanel";
 import styles from "./MobileFiltersRow.module.css";

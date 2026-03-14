@@ -5,6 +5,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { useAuth } from "@/context/AuthContext";
 import { NAV_LINKS } from "@/constants/nav-links";
 import { Menu } from "lucide-react";
 import Link from "next/link";
@@ -13,6 +14,10 @@ import styles from "./MobileMenuPopover.module.css";
 
 const MobileMenuPopover = () => {
   const [open, setOpen] = useState(false);
+  const { isAuthenticated } = useAuth();
+  const navLinks = NAV_LINKS.filter(
+    (link) => link.href !== "/my-list" || isAuthenticated,
+  );
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -26,7 +31,7 @@ const MobileMenuPopover = () => {
         sideOffset={15}
       >
         <ul className={styles.list}>
-          {NAV_LINKS.map(({ href, label }) => (
+          {navLinks.map(({ href, label }) => (
             <li key={href}>
               <Link
                 href={href}
