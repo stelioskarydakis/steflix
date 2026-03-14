@@ -1,34 +1,38 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import PageTitle from "@/components/common/PageTitle/PageTitle";
 import PageSubtitle from "@/components/common/PageSubtitle/PageSubtitle";
 import HorizontalCarousel from "@/components/common/HorizontalCarousel/HorizontalCarousel";
-import type { FakeMyListContent } from "@/lib/content-api";
 import { useAuth } from "@/context/AuthContext";
+import { useMyList } from "@/hooks/useMyList";
 import { useWatchHistory } from "@/hooks/useWatchHistory";
+import type { Movie } from "@/types/movie";
 import { Loader2 } from "lucide-react";
 import styles from "./MyListPage.module.css";
+
+const MOVIES_PAGE_SIZE = 200;
 
 const MyListPage = () => {
   const router = useRouter();
   const { isAuthenticated, isLoading } = useAuth();
+  const { savedIds } = useMyList();
   const { getContinueWatching } = useWatchHistory();
-  const [data, setData] = useState<FakeMyListContent | null>(null);
+  const [allMovies, setAllMovies] = useState<Movie[] | null>(null);
 
   useEffect(() => {
     if (!isAuthenticated) return;
     let isMounted = true;
     const load = async () => {
       try {
-        const res = await fetch("/api/my-list");
+        const res = await fetch(`/api/movies?pageSize=${MOVIES_PAGE_SIZE}`);
         if (!res.ok) return;
-        const json = (await res.json()) as FakeMyListContent;
+        const json = await res.json();
         if (!isMounted) return;
-        setData(json);
+        setAllMovies(json.data ?? []);
       } catch {
-        setData(null);
+        setAllMovies([]);
       }
     };
     load();
@@ -44,6 +48,14 @@ const MyListPage = () => {
     }
   }, [isAuthenticated, isLoading, router]);
 
+  const saved = useMemo(() => {
+    if (!allMovies || savedIds.length === 0) return [];
+    const byId = new Map(allMovies.map((m) => [m.id, m]));
+    return savedIds
+      .map((id) => byId.get(id))
+      .filter((m): m is Movie => m != null);
+  }, [allMovies, savedIds]);
+
   if (isLoading || !isAuthenticated) {
     return (
       <main className={styles.page} aria-label="My list page">
@@ -55,7 +67,7 @@ const MyListPage = () => {
     );
   }
 
-  if (!data) {
+  if (allMovies === null) {
     return (
       <main className={styles.page} aria-label="My list page">
         <div className={styles.loaderWrap}>
@@ -66,7 +78,6 @@ const MyListPage = () => {
     );
   }
 
-  const { saved } = data.categories;
   const continueWatching = getContinueWatching();
 
   return (

@@ -41,18 +41,22 @@ const Player = () => {
   if (!movie) {
     return (
       <main className={styles.page} aria-label="Player page">
-        <PageTitle>Movie not found</PageTitle>
-        <PageSubtitle>
-          The movie you are looking for does not exist.
-        </PageSubtitle>
+        <div className={styles.titleBlock}>
+          <PageTitle>Movie not found</PageTitle>
+          <PageSubtitle>
+            The movie you are looking for does not exist.
+          </PageSubtitle>
+        </div>
       </main>
     );
   }
 
   return (
     <main className={styles.page} aria-label="Player page">
-      <PageTitle>{movie.title}</PageTitle>
-      <PageSubtitle>{movie.description}</PageSubtitle>
+      <div className={styles.titleBlock}>
+        <PageTitle>{movie.title}</PageTitle>
+        <PageSubtitle>{movie.description}</PageSubtitle>
+      </div>
       <section className={styles.section} aria-label="Video player">
         <MoviePlayer
           movie={{

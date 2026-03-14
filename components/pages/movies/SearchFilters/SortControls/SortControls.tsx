@@ -11,7 +11,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { useMoviesFilter } from "@/contexts/MoviesFilterContext";
+import { useMoviesFilter } from "@/context/MoviesFilterContext";
 import { cn } from "@/lib/utils";
 import styles from "./SortControls.module.css";
 

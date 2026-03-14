@@ -1,7 +1,7 @@
 "use client";
 
 import { Input } from "@/components/ui/input";
-import { useMoviesFilter } from "@/contexts/MoviesFilterContext";
+import { useMoviesFilter } from "@/context/MoviesFilterContext";
 import { X } from "lucide-react";
 import styles from "./SearchInput.module.css";
 

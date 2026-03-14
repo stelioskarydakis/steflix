@@ -19,7 +19,9 @@ const Navbar = () => {
           <LogoLink />
           <nav className={styles.nav} aria-label="Main navigation">
             <ul className={styles.navList}>
-              {NAV_LINKS.map(({ href, label }) => (
+              {NAV_LINKS.filter(
+                (link) => link.href !== "/my-list" || isAuthenticated,
+              ).map(({ href, label }) => (
                 <li key={href}>
                   <Link href={href} className={styles.navLink}>
                     {label}

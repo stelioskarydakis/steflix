@@ -1,6 +1,6 @@
 import PageTitle from "@/components/common/PageTitle/PageTitle";
 import PageSubtitle from "@/components/common/PageSubtitle/PageSubtitle";
-import { MoviesFilterProvider } from "@/contexts/MoviesFilterContext";
+import { MoviesFilterProvider } from "@/context/MoviesFilterContext";
 import MoviesList from "./MoviesList/MoviesList";
 import SearchFilters from "./SearchFilters/SearchFilters";
 

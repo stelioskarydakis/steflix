@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import PreviewMovie from "@/components/common/PreviewMovie/PreviewMovie";
 import type { PreviewMovieData } from "@/components/common/PreviewMovie/PreviewMovie";
-import { useMoviesFilter } from "@/contexts/MoviesFilterContext";
+import { useMoviesFilter } from "@/context/MoviesFilterContext";
 import SearchSkeleton from "../SearchSkeleton/SearchSkeleton";
 import MoviesListItem from "../MoviesListItem/MoviesListItem";
 import styles from "./MoviesList.module.css";

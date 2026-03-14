@@ -1,7 +1,7 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import { useMoviesFilter } from "@/contexts/MoviesFilterContext";
+import { useMoviesFilter } from "@/context/MoviesFilterContext";
 import { cn } from "@/lib/utils";
 import styles from "./CategoriesOptions.module.css";
 

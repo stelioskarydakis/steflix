@@ -2,7 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { useMoviesFilter } from "@/contexts/MoviesFilterContext";
+import { useMoviesFilter } from "@/context/MoviesFilterContext";
 import styles from "./ActorDropdown.module.css";
 
 type ActorDropdownProps = {
