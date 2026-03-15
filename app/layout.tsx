@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
+import { MyListProvider } from "@/context/MyListContext";
 import { ToastProvider } from "@/context/ToastContext";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -26,7 +27,9 @@ const RootLayout = ({
       <body className={`${inter.variable} antialiased`}>
         <TooltipProvider>
           <ToastProvider>
-            <AuthProvider>{children}</AuthProvider>
+            <AuthProvider>
+            <MyListProvider>{children}</MyListProvider>
+          </AuthProvider>
           </ToastProvider>
         </TooltipProvider>
         <Toaster />

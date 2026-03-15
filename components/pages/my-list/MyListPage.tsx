@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
-import PageTitle from "@/components/common/PageTitle/PageTitle";
-import PageSubtitle from "@/components/common/PageSubtitle/PageSubtitle";
 import HorizontalCarousel from "@/components/common/HorizontalCarousel/HorizontalCarousel";
+import PageSubtitle from "@/components/common/PageSubtitle/PageSubtitle";
+import PageTitle from "@/components/common/PageTitle/PageTitle";
 import { useAuth } from "@/context/AuthContext";
 import { useMyList } from "@/hooks/useMyList";
 import { useWatchHistory } from "@/hooks/useWatchHistory";
 import type { Movie } from "@/types/movie";
 import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import styles from "./MyListPage.module.css";
 
 const MOVIES_PAGE_SIZE = 200;
@@ -79,18 +79,18 @@ const MyListPage = () => {
   }
 
   const continueWatching = getContinueWatching();
+  const isEmpty = saved.length === 0 && continueWatching.length === 0;
 
   return (
     <main className={styles.page} aria-label="My list page">
       <PageTitle>My List</PageTitle>
       <PageSubtitle>
-        Your saved titles and where you left off.
+        {isEmpty
+          ? "Watch or save movies to your list by pressing the heart icon on any movie."
+          : "Your saved titles and where you left off."}
       </PageSubtitle>
       {continueWatching.length > 0 && (
-        <section
-          className={styles.section}
-          aria-label="Continue watching"
-        >
+        <section className={styles.section} aria-label="Continue watching">
           <HorizontalCarousel
             type="continue-watching"
             slides={continueWatching}

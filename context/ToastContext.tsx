@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 type ToastContextValue = {
   showToast: (message: string) => void;
+  showSuccessToast: (message: string) => void;
 };
 
 const ToastContext = createContext<ToastContextValue | null>(null);
@@ -14,8 +15,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     toast.error(message);
   }, []);
 
+  const showSuccessToast = useCallback((message: string) => {
+    toast.success(message);
+  }, []);
+
   return (
-    <ToastContext.Provider value={{ showToast }}>{children}</ToastContext.Provider>
+    <ToastContext.Provider value={{ showToast, showSuccessToast }}>
+      {children}
+    </ToastContext.Provider>
   );
 }
 

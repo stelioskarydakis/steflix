@@ -1,6 +1,6 @@
 .list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(250px, 24%), 1fr));
   gap: 1rem;
   padding: 1rem 2rem 2rem;
 }
@@ -109,7 +109,7 @@
 
 @media (max-width: 768px) {
   .list {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(max(150px, 25%), 1fr));
     padding: 1rem;
   }
 
