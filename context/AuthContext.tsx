@@ -48,7 +48,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     ensureDemoUserInStore();
     const existingSession = getSession();
-    if (!existingSession) {
+    if (existingSession) {
+      saveSession(existingSession);
+    } else {
       removeSession();
     }
     queueMicrotask(() => {
