@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/context/AuthContext";
+import { useToast } from "@/context/ToastContext";
 import { useMyList } from "@/hooks/useMyList";
 import { Heart, Pause, Play } from "lucide-react";
 import Image from "next/image";
@@ -40,6 +41,7 @@ const PreviewMovie = ({ open, onOpenChange, movie }: PreviewMovieProps) => {
   const [isPaused, setIsPaused] = useState(true);
   const playerRef = useRef<ReturnType<typeof videojs> | null>(null);
   const { isAuthenticated } = useAuth();
+  const { showSuccessToast } = useToast();
   const { isSaved, toggle } = useMyList();
   const router = useRouter();
   const saved = isSaved(movie.id);
@@ -189,7 +191,15 @@ const PreviewMovie = ({ open, onOpenChange, movie }: PreviewMovieProps) => {
               <button
                 type="button"
                 className={cn(styles.heartButton, saved && styles.heartButtonActive)}
-                onClick={() => toggle(movie.id)}
+                onClick={() => {
+                  const wasSaved = saved;
+                  toggle(movie.id);
+                  if (wasSaved) {
+                    showSuccessToast("Removed from your list");
+                  } else {
+                    showSuccessToast("Added to your list");
+                  }
+                }}
                 aria-label={saved ? `Remove ${movie.title} from My List` : `Add ${movie.title} to My List`}
               >
                 <Heart
