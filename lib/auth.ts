@@ -22,12 +22,14 @@ export type AuthSession = {
 function setCookie(name: string, value: string, maxAgeDays: number): void {
   if (typeof document === "undefined") return;
   const maxAge = maxAgeDays * 24 * 60 * 60;
-  document.cookie = `${name}=${encodeURIComponent(value)}; path=/; max-age=${maxAge}; SameSite=Lax`;
+  const opts = `path=/; max-age=${maxAge}; SameSite=Lax` + (document.location?.protocol === "https:" ? "; Secure" : "");
+  document.cookie = `${name}=${encodeURIComponent(value)}; ${opts}`;
 }
 
 function removeCookie(name: string): void {
   if (typeof document === "undefined") return;
-  document.cookie = `${name}=; path=/; max-age=0`;
+  const opts = "path=/; max-age=0; SameSite=Lax" + (document.location?.protocol === "https:" ? "; Secure" : "");
+  document.cookie = `${name}=; ${opts}`;
 }
 
 function readUsers(): StoredUser[] {
@@ -73,6 +75,11 @@ export function removeSession(): void {
 
 export function setAuthCookie(token: string): void {
   setCookie(COOKIE_NAME, token, COOKIE_MAX_AGE_DAYS);
+}
+
+export function syncSessionCookie(): void {
+  const session = getSession();
+  if (session) saveSession(session);
 }
 
 export function removeAuthCookie(): void {

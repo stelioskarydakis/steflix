@@ -5,6 +5,7 @@ import VideoPlayer from "@/components/common/VideoPlayer/VideoPlayer";
 import { cn } from "@/lib/utils";
 import type { Movie } from "@/types/movie";
 import { Info, Play } from "lucide-react";
+import { syncSessionCookie } from "@/lib/auth";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -79,7 +80,10 @@ const Featured = ({ movie }: FeaturedProps) => {
               href={`/player?id=${movie.id}`}
               className={styles.playButton}
               aria-label="Play"
-              onClick={pauseVideo}
+              onClick={() => {
+                pauseVideo();
+                syncSessionCookie();
+              }}
             >
               <Play aria-hidden />
               Play
