@@ -55,6 +55,15 @@
   transition: color 0.2s ease;
 }
 
+button.link {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
 .link:hover {
   color: var(--color-text);
 }

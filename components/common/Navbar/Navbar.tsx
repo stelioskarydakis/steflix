@@ -7,9 +7,11 @@ import { NAV_LINKS } from "@/constants/nav-links";
 import { useAuth } from "@/context/AuthContext";
 import { Search } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import styles from "./Navbar.module.css";
 
 const Navbar = () => {
+  const router = useRouter();
   const { isAuthenticated, isLoading, user } = useAuth();
 
   return (
@@ -51,12 +53,22 @@ const Navbar = () => {
                 </>
               ) : (
                 <>
-                  <Link href="/login" className={styles.textLink}>
+                  <button
+                    type="button"
+                    className={styles.textLink}
+                    onClick={() => router.push("/login")}
+                    aria-label="Go to login page"
+                  >
                     Login
-                  </Link>
-                  <Link href="/signup" className={styles.textLink}>
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.textLink}
+                    onClick={() => router.push("/signup")}
+                    aria-label="Go to sign up page"
+                  >
                     Sign Up
-                  </Link>
+                  </button>
                 </>
               )}
             </>
