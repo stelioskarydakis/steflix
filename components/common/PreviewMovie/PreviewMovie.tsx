@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/context/AuthContext";
+import { syncSessionCookie } from "@/lib/auth";
 import { useToast } from "@/context/ToastContext";
 import { useMyList } from "@/hooks/useMyList";
 import { Heart, Pause, Play } from "lucide-react";
@@ -67,6 +68,7 @@ const PreviewMovie = ({ open, onOpenChange, movie }: PreviewMovieProps) => {
   const watchNow = useCallback(() => {
     const playerUrl = `/player?id=${movie.id}`;
     if (isAuthenticated) {
+      syncSessionCookie();
       router.push(playerUrl);
     } else {
       router.push(`/login?from=${encodeURIComponent(playerUrl)}`);
