@@ -98,11 +98,17 @@
 }
 
 .textLink {
+  display: inline;
   color: var(--color-text-muted);
   text-decoration: none;
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-medium);
   transition: color 0.2s ease;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .textLink:hover {

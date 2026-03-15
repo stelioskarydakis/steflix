@@ -44,17 +44,17 @@ const AvatarMenuPopover = ({
 
   const handleLogout = async () => {
     setLoggingOut(true);
+    setOpen(false);
+    logout();
     try {
       await fetch("/api/auth/logout", { method: "POST" });
-      logout();
-      setOpen(false);
-      const stayOnMovies = pathname === "/movies" || pathname.startsWith("/movies/");
-      router.push(stayOnMovies ? "/movies" : "/");
     } catch {
       showToast("Something went wrong");
     } finally {
       setLoggingOut(false);
     }
+    const stayOnMovies = pathname === "/movies" || pathname.startsWith("/movies/");
+    router.push(stayOnMovies ? "/movies" : "/");
   };
 
   const initials = user ? getInitials(user.name) : "?";

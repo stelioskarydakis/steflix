@@ -9,15 +9,22 @@ import { useAuth } from "@/context/AuthContext";
 import { NAV_LINKS } from "@/constants/nav-links";
 import { Menu } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import styles from "./MobileMenuPopover.module.css";
 
 const MobileMenuPopover = () => {
   const [open, setOpen] = useState(false);
+  const router = useRouter();
   const { isAuthenticated } = useAuth();
   const navLinks = NAV_LINKS.filter(
     (link) => link.href !== "/my-list" || isAuthenticated,
   );
+
+  const closeAndNavigate = (path: string) => {
+    setOpen(false);
+    router.push(path);
+  };
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -42,6 +49,28 @@ const MobileMenuPopover = () => {
               </Link>
             </li>
           ))}
+          {!isAuthenticated && (
+            <>
+              <li>
+                <button
+                  type="button"
+                  className={styles.link}
+                  onClick={() => closeAndNavigate("/login")}
+                >
+                  Login
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className={styles.link}
+                  onClick={() => closeAndNavigate("/signup")}
+                >
+                  Sign Up
+                </button>
+              </li>
+            </>
+          )}
         </ul>
       </PopoverContent>
     </Popover>
